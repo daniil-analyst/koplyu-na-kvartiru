@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>Коплю на квартиру — Калькулятор</title>
+    <meta name="description" content="Современный калькулятор накопления на квартиру: цель, взнос, ставка, инфляция, сроки, график и экспорт">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <img src="./assets/icon.svg" alt="Логотип" class="brand-icon" />
+          <div class="brand-text">
+            <h1>Коплю на квартиру</h1>
+            <p>Планируйте путь к собственной недвижимости</p>
+          </div>
+        </div>
+
+        <div class="theme-toggle" title="Переключить тему" id="themeToggle" aria-label="Переключатель темы">
+          <span class="sun">☀️</span>
+          <span class="moon">🌙</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel inputs" aria-labelledby="inputsTitle">
+          <div class="panel-header">
+            <h2 id="inputsTitle">Параметры накопления</h2>
+          </div>
+
+          <form id="calcForm" class="form-grid" autocomplete="on">
+            <div class="field">
+              <label for="targetPrice">Стоимость квартиры</label>
+              <div class="field-input">
+                <input id="targetPrice" type="number" inputmode="decimal" min="0" step="1000" placeholder="Например, 12 000 000" value="12000000" required />
+                <span class="suffix">₽</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="initialSavings">Начальные сбережения</label>
+              <div class="field-input">
+                <input id="initialSavings" type="number" inputmode="decimal" min="0" step="1000" placeholder="Например, 1 500 000" value="1500000" />
+                <span class="suffix">₽</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="monthlyContribution">Ежемесячный взнос</label>
+              <div class="field-input">
+                <input id="monthlyContribution" type="number" inputmode="decimal" min="0" step="1000" placeholder="Например, 120 000" value="120000" required />
+                <span class="suffix">₽/мес</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="annualYield">Доходность (реинвест.)</label>
+              <div class="field-input">
+                <input id="annualYield" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Например, 8" value="8" />
+                <span class="suffix">% годовых</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="annualInflation">Инфляция (рост цены)</label>
+              <div class="field-input">
+                <input id="annualInflation" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Например, 6" value="6" />
+                <span class="suffix">% годовых</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="maxYears">Горизонт (лет)</label>
+              <div class="field-input">
+                <input id="maxYears" type="number" inputmode="numeric" min="1" max="50" step="1" value="20" />
+                <span class="suffix">лет</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="startDate">Старт накопления</label>
+              <div class="field-input">
+                <input id="startDate" type="month" />
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn primary">Рассчитать</button>
+              <button type="button" id="btnReset" class="btn ghost">Сбросить</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel results" aria-labelledby="resultsTitle">
+          <div class="panel-header">
+            <h2 id="resultsTitle">Результаты и прогресс</h2>
+            <div class="panel-actions">
+              <button type="button" id="btnExport" class="btn tiny">Экспорт CSV</button>
+            </div>
+          </div>
+
+          <div class="kpis" id="kpis">
+            <!-- Filled by JS -->
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="chart" viewBox="0 0 800 300" role="img" aria-label="График накоплений и цели"></svg>
+          </div>
+
+          <details class="schedule" open>
+            <summary>Помесячный график</summary>
+            <div class="table-wrap">
+              <table id="scheduleTable" class="table">
+                <thead>
+                  <tr>
+                    <th>Месяц</th>
+                    <th>Баланс</th>
+                    <th>Взнос</th>
+                    <th>Доход</th>
+                    <th>Цена цели</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>© <span id="year"></span> Коплю на квартиру</span>
+        <span class="dot">•</span>
+        <a href="https://github.com/" target="_blank" rel="noopener">Открытый подход</a>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+
